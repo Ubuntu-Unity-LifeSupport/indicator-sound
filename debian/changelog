@@ -1,0 +1,12 @@
+indicator-sound (0.1.0-0ubuntu1) lucid; urgency=low
+
+  * debian/control:
+    - depends on pulseaudio
+    - don't set lib section, the applet is not a library
+  * debian/rules:
+    - build using --as-needed to avoid unnecessary depends
+        
+  [ Ken VanDine ]
+  * Initial release
+
+ -- Sebastien Bacher <seb128@ubuntu.com>  Fri, 12 Feb 2010 11:13:22 +0100
