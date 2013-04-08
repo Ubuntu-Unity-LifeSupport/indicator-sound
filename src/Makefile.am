@@ -67,7 +67,8 @@ music_bridge_VALASOURCES = \
 	settings-manager.vala \
 	playlists-menu-item.vala \
 	freedesktop-interfaces.vala \
-	fetch-file.vala  
+	fetch-file.vala \
+	player-activator.vala
 
 music_bridge_VALAFLAGS = \
   --ccode \
@@ -81,7 +82,10 @@ music_bridge_VALAFLAGS = \
   --pkg config \
   --pkg gio-2.0 \
   --pkg gio-unix-2.0 \
+  --pkg gdk-3.0 \
+  --pkg gdk-x11-3.0 \
   --pkg gdk-pixbuf-2.0 \
+  --pkg libbamf3 \
   --pkg libxml-2.0
 
  $(MAINTAINER_VALAFLAGS)
