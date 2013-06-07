@@ -1,3 +1,14 @@
+indicator-sound (12.10.2daily13.06.07-0ubuntu1) saucy; urgency=low
+
+  [ Jeremy Bicha ]
+  * debian/control:
+    - Build with valac (>= 0.18) instead of vala-0.18 for easier transitions
+
+  [ Ubuntu daily release ]
+  * Automatic snapshot from revision 351
+
+ -- Ubuntu daily release <ps-jenkins@lists.canonical.com>  Fri, 07 Jun 2013 02:02:47 +0000
+
 indicator-sound (12.10.2daily13.05.02-0ubuntu1) saucy; urgency=low
 
   * Automatic snapshot from revision 349
