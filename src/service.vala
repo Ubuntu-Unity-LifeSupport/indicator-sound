@@ -64,6 +64,7 @@ public class IndicatorSound.Service {
 
 	const ActionEntry[] action_entries = {
 		{ "root", null, null, "@a{sv} {}", null },
+		{ "scroll", activate_scroll_action, "i", null, null },
 		{ "desktop-settings", activate_desktop_settings, null, null, null },
 		{ "phone-settings", activate_phone_settings, null, null, null },
 	};
@@ -75,6 +76,19 @@ public class IndicatorSound.Service {
 	VolumeControl volume_control;
 	MediaPlayerList players;
 	uint player_action_update_id;
+
+	void activate_scroll_action (SimpleAction action, Variant? param) {
+		const double volume_step_percentage = 0.06;
+		int delta = param.get_int32(); /* positive for up, negative for down */
+
+		double v = this.volume_control.get_volume () + volume_step_percentage * delta;
+		if (v > 1.0)
+			v = 1.0;
+		else if (v < 0.0)
+			v = 0.0;
+
+		this.volume_control.set_volume (v);
+	}
 
 	void activate_desktop_settings (SimpleAction action, Variant? param) {
 		var env = Environment.get_variable ("DESKTOP_SESSION");
@@ -124,14 +138,15 @@ public class IndicatorSound.Service {
 
 		string accessible_name;
 		if (this.volume_control.mute) {
-			accessible_name = "Volume (muted)";
+			accessible_name = _("Volume (muted)");
 		} else {
 			int volume_int = (int)(volume * 100);
-			accessible_name = @"Volume ($volume_int%)";
+			accessible_name = "%s (%d%%)".printf (_("Volume"), volume_int);
 		}
 
 		var root_action = actions.lookup_action ("root") as SimpleAction;
 		var builder = new VariantBuilder (new VariantType ("a{sv}"));
+		builder.add ("{sv}", "title", new Variant.string (_("Sound")));
 		builder.add ("{sv}", "accessible-desc", new Variant.string (accessible_name));
 		builder.add ("{sv}", "icon", serialize_themed_icon (icon));
 		builder.add ("{sv}", "visible", new Variant.boolean (true));
