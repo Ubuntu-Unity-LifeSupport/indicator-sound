@@ -56,10 +56,18 @@ public class VolumeControlPulse : VolumeControl
 	private string[] _valid_roles = {"multimedia", "alert", "alarm", "phone"};
 	public override string stream {
 		get {
-			if (_active_sink_input < 0 || _active_sink_input >= _valid_roles.length)
+			if (_active_sink_input == -1)
 				return "alert";
-			else
-				return _valid_roles[_active_sink_input];
+			var path = _sink_input_hash[_active_sink_input];
+			if (path == _objp_role_multimedia)
+				return "multimedia";
+			if (path == _objp_role_alert)
+				return "alert";
+			if (path == _objp_role_alarm)
+				return "alarm";
+			if (path == _objp_role_phone)
+				return "phone";
+			return "alert";
 		}
 	}
 	private string? _objp_role_multimedia = null;
@@ -608,23 +616,26 @@ public class VolumeControlPulse : VolumeControl
 			return _volume;
 		}
 		set {
-			debug("Setting volume to %f for profile %d because %d", value.volume, _active_sink_input, value.reason);
+			if (value.volume != _volume.volume) {
+				debug("Setting volume to %f for profile %d because %d", value.volume, _active_sink_input, value.reason);
 
-			var old_high_volume = this.high_volume;
-			_volume = value;
+				var old_high_volume = this.high_volume;
+				_volume = value;
 
-			/* Make sure we're connected to Pulse and pulse didn't give us the change */
-			if (context.get_state () == Context.State.READY &&
-					_volume.reason != VolumeControl.VolumeReasons.PULSE_CHANGE)
-				if (_pulse_use_stream_restore)
-					set_volume_active_role.begin ();
-				else
-					context.get_server_info (server_info_cb_for_set_volume);
+				/* Make sure we're connected to Pulse and pulse didn't give us the change */
+				if (context.get_state () == Context.State.READY &&
+						_volume.reason != VolumeControl.VolumeReasons.PULSE_CHANGE)
+					if (_pulse_use_stream_restore)
+						set_volume_active_role.begin ();
+					else
+						context.get_server_info (server_info_cb_for_set_volume);
 
-			if (this.high_volume != old_high_volume)
-				this.notify_property("high-volume");
+				if (this.high_volume != old_high_volume)
+					this.notify_property("high-volume");
 
-			start_local_volume_timer();
+				if (volume.reason != VolumeControl.VolumeReasons.ACCOUNTS_SERVICE_SET)
+					start_local_volume_timer();
+			}
 		}
 	}
 
