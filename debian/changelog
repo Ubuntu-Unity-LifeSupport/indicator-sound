@@ -1,9 +1,19 @@
+indicator-sound (12.10.2+16.04.20151223-0ubuntu1) xenial; urgency=medium
+
+  [ CI Train Bot ]
+  * No-change rebuild.
+
+ -- Xavi Garcia <xavi.garcia.mena@canonical.com>  Wed, 23 Dec 2015 12:54:33 +0000
+
 indicator-sound (12.10.2+16.04.20151222-0ubuntu1) xenial; urgency=medium
 
   [ Xavi Garcia Mena ]
   * Very simple change to make upstart try to respawn the process 30
     times (instead of 2). This is a workaround for the case when dbus
     session is not ready yet at startup.
+
+  [ Timo Jyrinki ]
+  * Note: this release was reverted on 20151223, ignore this changelog entry.
 
  -- Xavi Garcia <xavi.garcia.mena@canonical.com>  Tue, 22 Dec 2015 09:50:08 +0000
 
@@ -15,6 +25,9 @@ indicator-sound (12.10.2+16.04.20151103.2-0ubuntu1) xenial; urgency=medium
 
   [ CI Train Bot ]
   * New rebuild forced.
+
+  [ Timo Jyrinki ]
+  * Note: this release was reverted on 20151223, ignore this changelog entry.
 
  -- Xavi Garcia <xavi.garcia.mena@canonical.com>  Tue, 03 Nov 2015 17:47:10 +0000
 
