@@ -102,6 +102,8 @@ protected:
 
     static unity::gmenuharness::MenuItemMatcher volumeSlider(double volume, QString const &label);
 
+    static unity::gmenuharness::MenuItemMatcher micSlider(double volume, QString const &label);
+
     static unity::gmenuharness::MenuItemMatcher silentModeSwitch(bool toggled);
 
     bool waitMenuChange();
@@ -132,6 +134,10 @@ protected:
 
     bool activateHeadphones(bool headphonesActive);
 
+    bool plugExternalMic(bool activate);
+
+    bool setDefaultSinkOrSource(bool runForSinks, const QString & active, const QStringList & inactive);
+
     QString getDevicePortString(DevicePortType port);
 
     void checkPortDevicesLabels(DevicePortType speakerPort, DevicePortType headphonesPort);
@@ -143,6 +149,10 @@ protected:
     qlonglong getVolumeSyncValue(bool *isValid = nullptr);
 
     float getVolumeValue(bool *isValid = nullptr);
+
+    static QVariant waitPropertyChanged(QSignalSpy * signalSpy, QString property);
+
+    QVariant waitLastRunningPlayerChanged();
 
     QtDBusTest::DBusTestRunner dbusTestRunner;
 
