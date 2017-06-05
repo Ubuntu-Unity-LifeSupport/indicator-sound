@@ -54,7 +54,7 @@ Depends: ${shlibs:Depends},
          pulseaudio,
          gsettings-ubuntu-schemas (>= 0.0.1+14.04.20140224),
          indicator-common,
-Recommends: unity-control-center | gnome-control-center | ubuntu-system-settings | pavucontrol | mate-media,
+Recommends: unity-control-center | gnome-control-center | pavucontrol | mate-media,
             accountsservice,
 Suggests: unity-greeter-session-broadcast,
 Description: System sound indicator.

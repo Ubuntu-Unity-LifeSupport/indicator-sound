@@ -1,3 +1,9 @@
+indicator-sound (12.10.2+17.10.20170605-0ubuntu1) artful; urgency=medium
+
+  * Drop alternate recommends on ubuntu-system-settings
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 05 Jun 2017 22:06:42 +0000
+
 indicator-sound (12.10.2+17.04.20170328.1-0ubuntu1) zesty; urgency=medium
 
   * Disable integration tests when running under jenkins environment for
