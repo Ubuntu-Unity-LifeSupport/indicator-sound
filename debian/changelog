@@ -1,3 +1,14 @@
+indicator-sound (12.10.2+17.10.20170829.1-0ubuntu1) artful; urgency=medium
+
+  [ Andrea Azzarone ]
+  * Include <functional> to fix a build issues with g++7.
+
+  [ Sebastien Bacher ]
+  * use 'X-Ubuntu-Use-Langpack: yes' since the indicator is now in
+    universe,
+
+ -- Andrea Azzarone <andrea.azzarone@canonical.com>  Tue, 29 Aug 2017 15:37:05 +0000
+
 indicator-sound (12.10.2+17.10.20170616-0ubuntu1) artful; urgency=medium
 
   * Fix build with vala 0.36
