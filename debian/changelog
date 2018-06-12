@@ -1,3 +1,10 @@
+indicator-sound (12.10.2+18.10.20180612-0ubuntu1) cosmic; urgency=medium
+
+  [ Khurshid Alam ]
+  * Recommend accountsservice-ubuntu-schemas. (LP: #1700680)
+
+ -- Simon Quigley <tsimonq2@ubuntu.com>  Tue, 12 Jun 2018 20:42:54 +0000
+
 indicator-sound (12.10.2+18.04.20180420.3-0ubuntu1) bionic; urgency=medium
 
   * tests, integration: set environment variables to work headless (LP:
