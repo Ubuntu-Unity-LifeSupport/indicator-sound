@@ -44,8 +44,7 @@ public abstract class VolumeWarning : Object
 		}
 	}
 
-	public VolumeWarning (IndicatorSound.Options options) {
-
+	protected VolumeWarning (IndicatorSound.Options options) {
 		_options = options;
 
 		init_high_volume ();

@@ -1,3 +1,9 @@
+indicator-sound (12.10.2+18.10.20180612-0ubuntu2) focal; urgency=medium
+
+  * Build fix for the new valac, thanks to ricotz!
+
+ -- Sebastien Bacher <seb128@ubuntu.com>  Fri, 03 Apr 2020 10:27:08 +0200
+
 indicator-sound (12.10.2+18.10.20180612-0ubuntu1) cosmic; urgency=medium
 
   [ Khurshid Alam ]
