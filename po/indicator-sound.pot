@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2017-02-07 17:03-0500\n"
+"POT-Creation-Date: 2020-06-04 13:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,9 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ../src/info-notification.vala:25 ../src/info-notification.vala:42
-#: ../src/sound-menu.vala:57 ../src/sound-menu.vala:251
-#: ../src/warn-notification.vala:31 ../src/service.vala:296
-#: ../src/service.vala:299
+#: ../src/service.vala:284 ../src/service.vala:287 ../src/sound-menu.vala:57
+#: ../src/sound-menu.vala:251 ../src/warn-notification.vala:31
 #, c-format
 msgid "Volume"
 msgstr ""
@@ -55,6 +54,18 @@ msgstr ""
 
 #: ../src/info-notification.vala:69
 msgid "HDMI headphones"
+msgstr ""
+
+#: ../src/service.vala:281
+msgid "Volume (muted)"
+msgstr ""
+
+#: ../src/service.vala:284
+msgid "silent"
+msgstr ""
+
+#: ../src/service.vala:292
+msgid "Sound"
 msgstr ""
 
 #: ../src/sound-menu.vala:50
@@ -116,16 +127,4 @@ msgstr ""
 
 #: ../src/warn-notification.vala:52
 msgid "Cancel"
-msgstr ""
-
-#: ../src/service.vala:293
-msgid "Volume (muted)"
-msgstr ""
-
-#: ../src/service.vala:296
-msgid "silent"
-msgstr ""
-
-#: ../src/service.vala:304
-msgid "Sound"
 msgstr ""
