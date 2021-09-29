@@ -1,5 +1,6 @@
 find_package(GMock)
 include_directories(${GMOCK_INCLUDE_DIRS})
+include_directories("${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR}/libdbustest-1")
 
 ###########################
 # GSettings Schema
@@ -48,7 +49,6 @@ vala_init(vala-mocks
         indicator-sound-service
     OPTIONS
         --ccode
-        --thread
         --vapidir=${CMAKE_BINARY_DIR}/src/
         --vapidir=${CMAKE_SOURCE_DIR}/vapi/
         --vapidir=.

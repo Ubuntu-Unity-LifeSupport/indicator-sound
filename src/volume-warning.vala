@@ -44,7 +44,8 @@ public abstract class VolumeWarning : Object
 		}
 	}
 
-	protected VolumeWarning (IndicatorSound.Options options) {
+	internal VolumeWarning (IndicatorSound.Options options) {
+
 		_options = options;
 
 		init_high_volume ();
@@ -132,7 +133,7 @@ public abstract class VolumeWarning : Object
 	**/
 
 	private Settings _settings = new Settings ("com.canonical.indicator.sound");
-	private static const string TTL_KEY = "warning-volume-confirmation-ttl";
+	private const string TTL_KEY = "warning-volume-confirmation-ttl";
 	private uint _approved_timer = 0;
 	private int64 _approved_at = 0;
 	private int64 _approved_ttl_usec = 0;
@@ -213,7 +214,7 @@ public abstract class VolumeWarning : Object
 			approve_high_volume ();
 			sound_system_set_multimedia_volume (_ok_volume);
 		} else {
-			this.cancel_pressed (this.volume_to_double(_options.loud_volume));
+			this.cancel_pressed (VolumeWarning.volume_to_double(_options.loud_volume));
 		}
 
 		_ok_volume = PulseAudio.Volume.INVALID;
