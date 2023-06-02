@@ -1,3 +1,11 @@
+indicator-sound (12.10.2+18.10.20180612-0ubuntu5) mantic; urgency=medium
+
+  * d/control:
+    - Allow running on top of the pulseaudio compatibility layer of Pipewire.
+      LP #2020240
+
+ -- Khurshid Alam <khurshid.alam@linuxmail.org>  Fri, 02 Jun 2023 15:39:43 +0200
+
 indicator-sound (12.10.2+18.10.20180612-0ubuntu4) impish; urgency=medium
 
   *  Fix build against vala > 48 & vala >= 50

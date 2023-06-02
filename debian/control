@@ -51,7 +51,7 @@ Package: indicator-sound
 Architecture: any
 Depends: ${shlibs:Depends},
          ${misc:Depends},
-         pulseaudio,
+         pipewire-pulse | pulseaudio,
          gsettings-ubuntu-schemas (>= 0.0.1+14.04.20140224),
          indicator-common,
 Recommends: unity-control-center | gnome-control-center | pavucontrol | mate-media,
