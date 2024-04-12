@@ -1,3 +1,9 @@
+indicator-sound (12.10.2+18.10.20180612-0ubuntu7) noble; urgency=medium
+
+  * Disable tests as gtest no longer supports C++11.
+
+ -- Aaron Rainbolt <arraybolt3@ubuntu.com>  Fri, 12 Apr 2024 18:58:39 -0500
+
 indicator-sound (12.10.2+18.10.20180612-0ubuntu6) noble; urgency=medium
 
   * No-change rebuild against libglib2.0-0t64

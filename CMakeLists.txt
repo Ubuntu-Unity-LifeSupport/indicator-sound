@@ -75,11 +75,13 @@ add_subdirectory(data)
 add_subdirectory(src)
 add_subdirectory(po)
 
-enable_testing()
-add_subdirectory(tests)
-find_package(CoverageReport)
-ENABLE_COVERAGE_REPORT(
-  TARGETS ${COVERAGE_TARGETS}
-  TESTS ${COVERAGE_TEST_TARGETS}
-  FILTER /usr/include ${CMAKE_BINARY_DIR}/*
-)
+# DISABLED because gtest no longer supports C++11.
+#
+#enable_testing()
+#add_subdirectory(tests)
+#find_package(CoverageReport)
+#ENABLE_COVERAGE_REPORT(
+#  TARGETS ${COVERAGE_TARGETS}
+#  TESTS ${COVERAGE_TEST_TARGETS}
+#  FILTER /usr/include ${CMAKE_BINARY_DIR}/*
+#)
