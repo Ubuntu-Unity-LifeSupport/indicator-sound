@@ -15,6 +15,8 @@
  */
 
 #include <glib.h>
+#include <glib/gi18n.h>
+#include <glib-unix.h>
 #include <locale.h>
 #include <libnotify/notify.h>
 
@@ -62,12 +64,12 @@ on_bus_acquired(GDBusConnection *connection,
     }
 
     pgloop = pa_glib_mainloop_new(NULL);
-    options = indicator_sound_options_gsettings_new();
+    options = INDICATOR_SOUND_OPTIONS (indicator_sound_options_gsettings_new ());
     accounts_service_access = accounts_service_access_new();
     volume = volume_control_pulse_new(options, pgloop, accounts_service_access);
-    warning = volume_warning_pulse_new(options, pgloop);
+    warning = VOLUME_WARNING (volume_warning_pulse_new (options, pgloop));
 
-    service = indicator_sound_service_new (playerlist, volume, accounts, options, warning, accounts_service_access);
+    service = indicator_sound_service_new (playerlist, VOLUME_CONTROL (volume), accounts, options, warning, accounts_service_access);
 
     g_clear_object(&playerlist);
     g_clear_object(&options);
