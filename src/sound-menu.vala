@@ -406,7 +406,8 @@ public class SoundMenu: Object
 		} else {
 			if (play_control_index != -1 && number_of_running_players >= 1) {
 				// remove both, playlist and play controls
-				player_section.remove (PlayerSectionPosition.PLAYLIST);
+				if (player_section.get_n_items () > PlayerSectionPosition.PLAYLIST)
+					player_section.remove (PlayerSectionPosition.PLAYLIST);
 				player_section.remove (PlayerSectionPosition.PLAYER_CONTROLS);	
 			}
 		}	
