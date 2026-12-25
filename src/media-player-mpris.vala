@@ -261,7 +261,7 @@ public class MediaPlayerMpris: MediaPlayer {
 		try {
 			this.playlists_proxy = Bus.get_proxy.end (res);
 
-			var gproxy = this.proxy as DBusProxy;
+			var gproxy = this.playlists_proxy as DBusProxy;
 			gproxy.g_properties_changed.connect (this.playlists_proxy_properties_changed);
 		}
 		catch (Error e) {
