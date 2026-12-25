@@ -40,6 +40,7 @@ public class IndicatorSound.InfoNotification: Notification
 		/* Reset the notification */
 		var n = _notification;
 		n.update (_("Volume"), volume_label, icon);
+		n.set ("app-icon", icon);
 		n.clear_hints();
 		n.set_hint ("x-canonical-non-shaped-icon", "true");
 		n.set_hint ("x-canonical-private-synchronous", "true");
